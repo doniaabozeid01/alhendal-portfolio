@@ -1,0 +1,51 @@
+<header class="nav-wrapper px-2" [class.arabic]="isArabic">
+
+  <!-- Top Bar -->
+  <div class="nav-top">
+    <div class="container nav-top-inner">
+      <div class="lang-switch">
+        <span class="lang" [class.active]="isArabic" (click)="switchLang('ar')">
+          {{ isArabic ? 'عربي' : 'AR' }}
+        </span>
+        <span class="divider">|</span>
+        <span class="lang" [class.active]="!isArabic" (click)="switchLang('en')">
+          {{ isArabic ? 'إنجليزي' : 'EN' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAV -->
+  <nav class="nav-main ">
+    <div class="container nav-main-inner">
+
+      <!-- LOGO -->
+      <div class="nav-logo">
+        <img src="../../../assets/logo (1).png" alt="ALHENDAL" />
+      </div>
+
+      <!-- DESKTOP LINKS -->
+      <ul class="nav-links">
+        <li><a>{{ isArabic ? 'جذورنا' : 'OUR ROOTS' }}</a></li>
+        <li><a>{{ isArabic ? 'الشركات' : 'COMPANIES' }}</a></li>
+        <li><a>{{ isArabic ? 'الأخبار' : 'NEWS' }}</a></li>
+        <li><a>{{ isArabic ? 'تواصل' : 'CONNECT' }}</a></li>
+      </ul>
+
+      <!-- MOBILE BUTTON -->
+      <button class="nav-toggle" (click)="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div class="nav-mobile" [class.open]="isMenuOpen">
+      <button>{{ isArabic ? 'جذورنا' : 'OUR ROOTS' }}</button>
+      <button>{{ isArabic ? 'الشركات' : 'COMPANIES' }}</button>
+      <button>{{ isArabic ? 'الأخبار' : 'NEWS' }}</button>
+      <button>{{ isArabic ? 'تواصل' : 'CONNECT' }}</button>
+    </div>
+  </nav>
+
+</header>

@@ -1,0 +1,123 @@
+$nav-blue: #1f262e;
+$gold: #d1b06b;
+$white: #ffffff;
+
+/* العنوان الأزرق اللي فوق */
+.sectors-section {
+    margin-top: 150px;
+    background: $nav-blue;
+    color: $white;
+}
+
+.sectors-header {
+    padding: 32px 0 18px;
+    text-align: center;
+
+    h2 {
+        font-size: 1.5rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+}
+
+/* GRID */
+.sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    min-height: 400px;
+
+    @media (max-width: 992px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 650px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* كل كارت */
+.sector-card {
+    position: relative;
+    overflow: hidden;
+    height: 320px;
+
+    @media (min-width: 1200px) {
+        height: 360px;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+
+    &:hover img {
+        transform: scale(1.05);
+        filter: brightness(0.9);
+    }
+
+
+
+
+
+    .brand-name {
+        transition: transform 0.5s ease;
+
+    }
+
+    &:hover .brand-name {
+        transform: translateX(20px);
+    }
+}
+
+/* تغميق خفيف فوق الصورة */
+.sector-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.6));
+}
+
+/* عنوان البراند في أعلى الشمال + bar دهبي */
+.sector-title {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 18px;
+    color: $white;
+    font-size: 1.1rem;
+    z-index: 2;
+
+    span:last-child {
+        white-space: nowrap;
+    }
+}
+
+.sector-title-bar {
+    display: inline-block;
+    width: 4px;
+    height: 28px;
+    background: $gold;
+}
+
+/* الآيكون الدهبي تحت */
+.sector-icon {
+    position: absolute;
+    bottom: 24px;
+    left: 18px;
+    z-index: 2;
+
+    img {
+        width: 64px;
+        height: auto;
+        object-fit: contain;
+    }
+}

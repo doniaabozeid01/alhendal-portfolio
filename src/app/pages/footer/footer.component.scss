@@ -1,0 +1,257 @@
+$nav-blue: #1f262e;
+$gold: #d1b06b;
+$white: #ffffff;
+$beige: #d3b979;
+$text-muted: #d1d5db;
+
+.container {
+    width: min(1200px, 100% - 40px);
+    margin-inline: auto;
+}
+
+/* ========== NEWSLETTER BAR ========== */
+
+.footer-newsletter {
+    background: $beige;
+    padding: 40px 0;
+margin-top: 80px;
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+        gap: 24px;
+        align-items: center;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__text h3 {
+        font-size: 1.6rem;
+        font-weight: 500;
+        color: $white;
+        line-height: 1.5;
+
+        @media (max-width: 600px) {
+            font-size: 1.3rem;
+        }
+    }
+
+    &__form {
+        display: flex;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+
+        @media (max-width: 900px) {
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            border: none;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        button {
+            border: none;
+            padding: 0 28px;
+            background: $nav-blue;
+            color: $white;
+            font-size: 0.85rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+
+            @media (max-width: 600px) {
+                padding: 10px 20px;
+                width: 100%;
+            }
+        }
+    }
+}
+
+/* ========== MAIN FOOTER ========== */
+
+.footer-main {
+    background: $nav-blue;
+    color: $white;
+    padding-top: 40px;
+
+    &__inner {
+        display: grid;
+        grid-template-columns: 2fr 1.6fr 1.2fr 1.2fr;
+        gap: 32px;
+        padding-bottom: 32px;
+
+        @media (max-width: 1000px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 650px) {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+.footer-col {
+    font-size: 0.9rem;
+}
+
+.footer-col--brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* LOGO */
+.footer-logo img {
+    max-width: 180px;
+}
+
+/* FOUNDER */
+.footer-founder {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.footer-founder__photo img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.footer-founder__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $text-muted;
+    margin-bottom: 2px;
+}
+
+.footer-founder__name {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.footer-founder__years {
+    font-size: 0.8rem;
+    color: $text-muted;
+}
+
+/* HEADINGS & LINKS */
+.footer-heading {
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $gold;
+    margin-bottom: 10px;
+}
+
+.footer-line {
+    font-size: 0.9rem;
+    margin: 2px 0;
+}
+
+.footer-link {
+    display: block;
+    font-size: 0.9rem;
+    margin: 2px 0;
+    color: $white;
+    text-decoration: none;
+
+    &:hover {
+        color: $gold;
+    }
+}
+
+/* ========== BOTTOM STRIP ========== */
+
+.footer-bottom {
+    background: $white;
+    padding: 10px 0;
+
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) auto;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.75rem;
+        color: #4b5563;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+    }
+}
+
+.footer-copy {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.footer-design {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    justify-self: center;
+
+    @media (max-width: 900px) {
+        justify-self: center;
+    }
+}
+
+.footer-top {
+    justify-self: end;
+    width: 34px;
+    height: 34px;
+    border-radius: 2px;
+    border: 1px solid #9ca3af;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 1.1rem;
+
+    @media (max-width: 900px) {
+        justify-self: center;
+    }
+}
+
+
+.footer-main {
+  position: relative;
+  overflow: hidden; // مهم علشان الباكجراوند تفضل جوّة فقط
+}
+
+.footer-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../../assets/logo (1).png');
+  background-size: 90%; // كبّري أو صغّري برحتك
+  background-repeat: no-repeat;
+  background-position: center center;
+  opacity: 0.03; // هنا درجة الشفافية! قلّلي أو كبّري
+  z-index: 0;
+}
+
+/* خلي المحتوى فوق الخلفية */
+.footer-main__inner {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0;
+}
+

@@ -1,0 +1,39 @@
+<header class="main-nav">
+  <div class="container nav-inner">
+    <!-- LOGO -->
+    <div class="nav-logo">
+      <img src="assets/logo-alhendal.png" alt="Al Hendal Group" />
+    </div>
+
+    <!-- LINKS -->
+    <nav class="nav-links">
+      <a (click)="scrollTo('about')">من نحن</a>
+      <a (click)="scrollTo('sectors')">قطاعاتنا</a>
+      <a (click)="scrollTo('vision')">الرؤية</a>
+      <a (click)="scrollTo('projects')">مشاريعنا</a>
+      <a (click)="scrollTo('news')">الأخبار</a>
+      <a (click)="scrollTo('contact')">تواصل معنا</a>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <button class="nav-toggle" (click)="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" [class.open]="isMenuOpen">
+    <a (click)="scrollTo('about')">من نحن</a>
+    <a (click)="scrollTo('sectors')">قطاعاتنا</a>
+    <a (click)="scrollTo('vision')">الرؤية</a>
+    <a (click)="scrollTo('projects')">مشاريعنا</a>
+    <a (click)="scrollTo('news')">الأخبار</a>
+    <a (click)="scrollTo('contact')">تواصل معنا</a>
+  </div>
+</header>
+
+
+
+
+
+
+

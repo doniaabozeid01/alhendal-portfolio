@@ -1,0 +1,124 @@
+/* COLORS */
+$nav-blue: #1f262e;
+$nav-gold: #d1b06b;
+$text-white: #ffffff;
+
+/* WRAPPER */
+.nav-wrapper {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: $nav-blue;
+    z-index: 999;
+    color: $text-white;
+}
+
+/* ================= TOP BAR ================= */
+.nav-top-inner {
+    display: flex;
+    justify-content: flex-end;
+    padding: 6px 0;
+}
+
+.lang-switch {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    .lang {
+        opacity: 0.6;
+        cursor: pointer;
+
+        &.active,
+        &:hover {
+            opacity: 1;
+            color: $nav-gold;
+        }
+    }
+
+    .divider {
+        opacity: 0.6;
+    }
+}
+
+/* ================= MAIN NAV ================= */
+.nav-main-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.nav-logo img {
+    height: 70px;
+}
+
+/* DESKTOP MENU */
+.nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    padding: 0;
+
+    a {
+        color: $text-white;
+        transition: 0.2s;
+
+        &:hover {
+            color: $nav-gold;
+        }
+    }
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    span {
+        width: 22px;
+        height: 2px;
+        background: $text-white;
+    }
+}
+
+/* HIDE desktop menu on mobile */
+@media (max-width: 900px) {
+    .nav-links {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+}
+
+/* MOBILE MENU */
+.nav-mobile {
+    display: none;
+    flex-direction: column;
+    background: $nav-blue;
+    padding: 10px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    button {
+        background: none;
+        border: none;
+        text-align: start;
+        color: $text-white;
+        padding: 10px 0;
+        font-size: 1rem;
+
+        &:hover {
+            color: $nav-gold;
+        }
+    }
+
+    &.open {
+        display: flex;
+    }
+}
